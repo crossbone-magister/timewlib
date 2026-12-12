@@ -33,6 +33,7 @@ func Process(rawIntervals []TimewarriorInterval) ([]Interval, error) {
 		processedIntervals = append(processedIntervals, Interval{
 			start:      start,
 			end:        end,
+			Id:         rawInterval.Id,
 			Tags:       rawInterval.Tags,
 			Annotation: rawInterval.Annotation,
 		})

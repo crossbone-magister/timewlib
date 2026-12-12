@@ -8,6 +8,7 @@ import (
 type Interval struct {
 	start      time.Time
 	end        time.Time
+	Id         uint64
 	Tags       []string
 	Annotation string
 }

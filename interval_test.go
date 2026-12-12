@@ -43,30 +43,30 @@ func TestNewInterval(t *testing.T) {
 
 func TestStartDate(t *testing.T) {
 	interval := NewInterval(10, 00, 10, 30)
-	start_year, start_month, start_day := interval.StartDate()
-	now_year, now_month, now_day := time.Now().Date()
-	if now_year != start_year {
-		t.Errorf("interval.StartDate() year is not correct: %d != %d", now_year, start_year)
+	startYear, startMonth, startDay := interval.StartDate()
+	nowYear, nowMonth, nowDay := time.Now().Date()
+	if nowYear != startYear {
+		t.Errorf("interval.StartDate() year is not correct: %d != %d", nowYear, startYear)
 	}
-	if now_month != start_month {
-		t.Errorf("interval.StartDate() year is not correct: %d != %d", now_month, start_month)
+	if nowMonth != startMonth {
+		t.Errorf("interval.StartDate() year is not correct: %d != %d", nowMonth, startMonth)
 	}
-	if now_day != start_day {
-		t.Errorf("interval.StartDate() year is not correct: %d != %d", now_day, start_day)
+	if nowDay != startDay {
+		t.Errorf("interval.StartDate() year is not correct: %d != %d", nowDay, startDay)
 	}
 }
 
 func TestEndDate(t *testing.T) {
 	interval := NewInterval(10, 00, 10, 30)
-	end_year, end_month, end_day := interval.EndDate()
-	now_year, now_month, now_day := time.Now().Date()
-	if now_year != end_year {
-		t.Errorf("interval.StartDate() year is not correct: %d != %d", now_year, end_year)
+	endYear, endMonth, endDay := interval.EndDate()
+	nowYear, nowMonth, nowDay := time.Now().Date()
+	if nowYear != endYear {
+		t.Errorf("interval.StartDate() year is not correct: %d != %d", nowYear, endYear)
 	}
-	if now_month != end_month {
-		t.Errorf("interval.StartDate() year is not correct: %s != %s", now_month, end_month)
+	if nowMonth != endMonth {
+		t.Errorf("interval.StartDate() year is not correct: %s != %s", nowMonth, endMonth)
 	}
-	if now_day != end_day {
-		t.Errorf("interval.StartDate() year is not correct: %d != %d", now_day, end_day)
+	if nowDay != endDay {
+		t.Errorf("interval.StartDate() year is not correct: %d != %d", nowDay, endDay)
 	}
 }

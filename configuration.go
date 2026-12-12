@@ -15,15 +15,15 @@ const reportEndKey = "temp.report.end"
 type Configuration map[string]string
 
 func (c Configuration) IsDebug() bool {
-	return isEnabledValue(c[debugKey])
+	return IsEnabledValue(c[debugKey])
 }
 
 func (c Configuration) IsVerbose() bool {
-	return isEnabledValue(c[verboseKey])
+	return IsEnabledValue(c[verboseKey])
 }
 
 func (c Configuration) RequireConfirmation() bool {
-	return isEnabledValue(c[confirmationKey])
+	return IsEnabledValue(c[confirmationKey])
 }
 
 func (c Configuration) GetReportStartDate() (time.Time, error) {
@@ -55,6 +55,6 @@ func (c Configuration) GetAllByPrefixStripped(prefix string) map[string]string {
 	return result
 }
 
-func isEnabledValue(value string) bool {
+func IsEnabledValue(value string) bool {
 	return value == "on" || value == "yes" || value == "true" || value == "y" || value == "1"
 }

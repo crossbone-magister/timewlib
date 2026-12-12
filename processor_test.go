@@ -8,6 +8,7 @@ import (
 func TestProcess(t *testing.T) {
 	testCase := []TimewarriorInterval{
 		{
+			Id:         42,
 			Start:      "20230101T000000Z",
 			End:        "20230101T003000Z",
 			Tags:       []string{"tag1", "tag2"},
@@ -43,6 +44,9 @@ func TestProcess(t *testing.T) {
 	}
 	if interval.Annotation != "This is an annotation" {
 		t.Errorf("Expected annotation to be [This is an annotation], found instead [%v]", interval.Annotation)
+	}
+	if interval.Id != 42 {
+		t.Errorf("Expected it to be [42], found instead [%d]", interval.Id)
 	}
 }
 

@@ -4,7 +4,7 @@ import (
 	"fmt"
 )
 
-const c_OUTPUT_FORMAT = "2006-01-02T15:04:05"
+const outputFormat = "2006-01-02T15:04:05"
 
 func GenerateNoDataMessage(config Configuration) string {
 	startDate, startErr := config.GetReportStartDate()
@@ -12,5 +12,5 @@ func GenerateNoDataMessage(config Configuration) string {
 	if startErr != nil || endErr != nil {
 		return "No filtered data found."
 	}
-	return fmt.Sprintf("No filtered data found in the range %s - %s.", startDate.Format(c_OUTPUT_FORMAT), endDate.Format(c_OUTPUT_FORMAT))
+	return fmt.Sprintf("No filtered data found in the range %s - %s.", startDate.Format(outputFormat), endDate.Format(outputFormat))
 }

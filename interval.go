@@ -52,10 +52,10 @@ func (i *Interval) IsSameHour() bool {
 	return i.start.Hour() == i.end.Hour()
 }
 
-func (i Interval) String() string {
+func (i *Interval) String() string {
 	return fmt.Sprintf("[%s-%s]", i.start, i.end)
 }
 
-func (i Interval) ShortString() string {
+func (i *Interval) ShortString() string {
 	return fmt.Sprintf("%s-%s", i.start.Format("1504"), i.end.Format("1504"))
 }
